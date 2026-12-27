@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>RAMO BEAUTY — منتجاتنا</title>
+  <title>RAMO BEAUTY — تفاصيل المنتج</title>
   <style>
     :root {
       --bg: #F5F0E6;
-      --surface: rgba(250, 246, 240, 0.94);
+      --surface: rgba(250, 246, 240, 0.96);
       --accent: #1E5631;
+      --champagne: #C5A059;
       --ink: #1A1A1A;
       --muted: #5A5F5A;
       --border: rgba(30, 86, 49, 0.22);
@@ -28,13 +29,12 @@
 
     body {
       position: relative;
-      padding: 28px 16px 48px;
+      padding: 24px 14px 48px;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
     }
 
-    /* خلفية كاملة متصلة بدون تقسيم أو تكرار (نفس index.html) */
     body::before {
       content: "";
       position: fixed;
@@ -52,7 +52,7 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
     }
 
@@ -62,135 +62,228 @@
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 28px;
-      padding: 28px 20px;
+      padding: 24px 18px 26px;
       box-shadow: 0 18px 45px rgba(26, 26, 26, 0.14);
+      animation: pageEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transform-origin: center top;
+    }
+
+    .card.leaving {
+      animation: pageLeaveToHome 0.28s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes pageLeaveToHome {
+      from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      to {
+        opacity: 0;
+        transform: translateY(14px) scale(0.975);
+      }
     }
 
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 22px;
-      flex-wrap: wrap;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 21px;
-      color: var(--accent);
+      margin-bottom: 18px;
     }
 
     .back-btn {
       text-decoration: none;
+      color: var(--accent);
       background: var(--bg);
-      color: var(--ink);
       border: 1px solid var(--border);
-      padding: 10px 16px;
+      padding: 8px 14px;
       border-radius: 12px;
-      font-weight: 600;
-      font-size: 14px;
-      transition: transform 0.18s ease, border-color 0.18s ease, filter 0.18s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: transform 0.18s ease, background 0.18s ease;
     }
 
     .back-btn:hover,
-    .back-btn:focus-visible {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      filter: brightness(0.97);
-      outline: none;
-    }
-
     .back-btn:active {
-      transform: translateY(0) scale(0.98);
+      transform: translateX(3px);
+      background: #EDE6D8;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .product-link {
-      text-decoration: none;
-      color: inherit;
-      display: block;
-    }
-
-    .product {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
-      text-align: center;
-      transition: transform 0.18s ease, border-color 0.18s ease;
-    }
-
-    .product-link:hover .product {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-    }
-
-    .product-img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      max-height: 320px;
-      object-fit: cover;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: #FAF6F0;
-      display: block;
-      margin: 0 auto 12px;
-    }
-
-    .price {
-      font-size: 15px;
+    .page-title {
+      margin: 0;
+      font-size: 19px;
       color: var(--accent);
       font-weight: 700;
-      margin-bottom: 12px;
+    }
+
+    .product-showcase {
+      background: #FAF6F0;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .hero-img-box {
+      width: 100%;
+      aspect-ratio: 1 / 1.05;
+      min-height: 340px;
+      background: #FFFFFF;
+      border-radius: 18px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .hero-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      display: block;
+    }
+
+    .product-name {
+      margin: 16px 0 4px;
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .product-volume {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .promo-box {
+      background: #F5F0E6;
+      border: 1px solid rgba(197, 160, 89, 0.55);
+      border-radius: 16px;
+      padding: 11px 12px;
+      margin-bottom: 14px;
+    }
+
+    .price-strike {
+      position: relative;
+      display: inline-block;
+      font-size: 17px;
+      font-weight: 800;
+      color: #7A4B2A;
+      padding: 0 8px;
+    }
+
+    .price-strike::after {
+      content: "✕";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: #B91C1C;
+      font-size: 20px;
+      font-weight: 900;
+      pointer-events: none;
+    }
+
+    .promo-tag {
+      margin-top: 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .after-promo {
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .description-box {
+      text-align: right;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px 16px;
+      margin-bottom: 16px;
+      line-height: 1.75;
+      font-size: 14px;
+    }
+
+    .description-box h2 {
+      margin: 0 0 8px;
+      font-size: 15.5px;
+      color: var(--accent);
+    }
+
+    .description-box p {
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    .description-box ul {
+      margin: 0;
+      padding-right: 18px;
+    }
+
+    .description-box li {
+      margin-bottom: 6px;
     }
 
     .order-btn {
-      display: inline-block;
+      display: block;
+      width: 100%;
+      text-decoration: none;
+      text-align: center;
       background: var(--accent);
       color: #FAF6F0;
-      padding: 10px 22px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 700;
-      transition: transform 0.18s ease, filter 0.18s ease;
+      padding: 15px 18px;
+      border-radius: 15px;
+      font-size: 16px;
+      font-weight: 800;
+      transition: filter 0.18s ease, transform 0.18s ease;
     }
 
-    .product-link:hover .order-btn,
     .order-btn:hover {
-      transform: translateY(-2px);
       filter: brightness(0.95);
-    }
-
-    .product-link:active .order-btn {
-      transform: translateY(0) scale(0.98);
+      transform: translateY(-1px);
     }
 
     footer {
       text-align: center;
-      margin-top: 22px;
+      margin-top: 20px;
       font-size: 12px;
       color: var(--muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card, .card.leaving { animation: none; }
     }
   </style>
 </head>
 <body>
   <main class="container">
-    <section class="card">
+    <section id="pageCard" class="card">
       <div class="top-bar">
-        <h1>منتجاتنا</h1>
-        <a class="back-btn" href="index.html">→ العودة للروابط</a>
+        <a id="homeLink" class="back-btn" href="index.html">→ الرئيسية</a>
+        <h1 class="page-title">تفاصيل المنتج</h1>
+        <span style="width: 72px;"></span>
       </div>
 
-      <div id="productsGrid" class="grid"></div>
+      <article id="productView" class="product-showcase"></article>
 
       <footer>RAMO BEAUTY © 2026</footer>
     </section>
@@ -199,30 +292,72 @@
   <script>
     const WHATSAPP_NUMBER = "963983596282";
 
-    // منتج واحد مبدئياً بدون اسم مع صورة "منتج 1.jpg"
-    const PRODUCTS = [
-      {
+    const CATALOG = {
+      green: {
+        name: "GREEN",
+        volume: "30 ml",
+        promoPrice: "10$",
         img: "منتج 1.jpg",
-        price: "السعر عند التواصل",
-        whatsappText: "مرحباً RAMO BEAUTY، أرغب بطلب المنتج (قريباً)"
+        summary: "عطر سوري فاخر بتركيبة متوازنة تجمع بين الانتعاش العشبي والعمق الخشبي الأنيق.",
+        composition: "زيوت عطرية مركّزة بنفحات عشبية وحمضية منعشة مع قاعدة خشبية دافئة.",
+        longevity: "ثبات ممتاز يدوم لساعات طويلة على الملابس.",
+        sillage: "فوحان أنيق ومناسب للاستخدام اليومي والمناسبات."
       }
-    ];
+    };
 
-    const grid = document.getElementById("productsGrid");
-    grid.innerHTML = PRODUCTS.map((p) => {
-      const msg = encodeURIComponent(p.whatsappText);
-      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
-      const imgSrc = encodeURIComponent(p.img);
-      return `
-        <a class="product-link" href="${waUrl}" target="_blank" rel="noopener">
-          <article class="product">
-            <img class="product-img" src="${imgSrc}" alt="قريباً" loading="lazy" />
-            <div class="price">${p.price}</div>
-            <span class="order-btn">طلب الآن</span>
-          </article>
+    const params = new URLSearchParams(window.location.search);
+    const slug = (params.get("item") || "green").toLowerCase();
+    const product = CATALOG[slug] || CATALOG.green;
+
+    const container = document.getElementById("productView");
+    if (container) {
+      const msg = encodeURIComponent(
+        `مرحباً، أرغب بطلب عطر ${product.name} (${product.volume}) ضمن العرض.`
+      );
+      container.innerHTML = `
+        <div class="hero-img-box">
+          <img src="${encodeURI(product.img)}" alt="${product.name} ${product.volume}" loading="eager" decoding="async" />
+        </div>
+
+        <h2 class="product-name">${product.name}</h2>
+        <div class="product-volume">${product.volume}</div>
+
+        <div class="promo-box">
+          <div class="price-strike">${product.promoPrice}</div>
+          <div class="promo-tag">عرض لفترة محدودة</div>
+          <div class="after-promo">تواصل لمعرفة السعر بعد العرض</div>
+        </div>
+
+        <section class="description-box">
+          <h2>مواصفات العطر</h2>
+          <p>${product.summary}</p>
+          <ul>
+            <li><strong>المكونات:</strong> ${product.composition}</li>
+            <li><strong>الثبات:</strong> ${product.longevity}</li>
+            <li><strong>الفوحان:</strong> ${product.sillage}</li>
+          </ul>
+        </section>
+
+        <a class="order-btn" href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank" rel="noopener">
+          اطلب الآن
         </a>
       `;
-    }).join("");
+    }
+
+    // أنيميشن خروج سلس عند الرجوع إلى الرئيسية
+    const homeLink = document.getElementById("homeLink");
+    const pageCard = document.getElementById("pageCard");
+    if (homeLink && pageCard) {
+      homeLink.addEventListener("click", (e) => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        e.preventDefault();
+        const targetHref = homeLink.getAttribute("href");
+        pageCard.classList.add("leaving");
+        setTimeout(() => {
+          window.location.href = targetHref;
+        }, 260);
+      });
+    }
   </script>
 </body>
 </html>
