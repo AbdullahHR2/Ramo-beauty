@@ -9,6 +9,7 @@
       --bg: #F5F0E6;
       --surface: rgba(250, 246, 240, 0.94);
       --accent: #1E5631;
+      --champagne: #C5A059;
       --accent-soft: #8FB996;
       --ink: #1A1A1A;
       --muted: #5A5F5A;
@@ -136,7 +137,7 @@
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--ink);
-      transition: transform 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.18s ease, border-color 0.18s ease, filter 0.18s ease;
     }
 
     .btn:hover,
@@ -146,22 +147,50 @@
       outline: none;
     }
 
-    .btn.primary {
+    /* زر المنتجات — الذهبي الشمباني (#C5A059) */
+    .btn.catalog {
+      background: linear-gradient(135deg, #C5A059, #9E7B3B);
+      color: #FAF6F0;
+      border-color: #9E7B3B;
+    }
+
+    /* زر إنستغرام */
+    .btn.instagram {
+      background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    /* زر فيسبوك */
+    .btn.facebook {
+      background: #1877F2;
+      color: #FFFFFF;
+      border-color: #1877F2;
+    }
+
+    /* زر واتساب */
+    .btn.whatsapp {
       background: var(--accent);
       color: #FAF6F0;
       border-color: var(--accent);
     }
 
-    .btn.primary:hover,
-    .btn.primary:focus-visible {
-      filter: brightness(0.95);
+    .btn.catalog:hover,
+    .btn.catalog:focus-visible,
+    .btn.instagram:hover,
+    .btn.instagram:focus-visible,
+    .btn.facebook:hover,
+    .btn.facebook:focus-visible,
+    .btn.whatsapp:hover,
+    .btn.whatsapp:focus-visible {
+      filter: brightness(0.96);
     }
 
     .badge {
       font-size: 11px;
       padding: 3px 10px;
       border-radius: 999px;
-      background: rgba(197, 160, 89, 0.28);
+      background: rgba(250, 246, 240, 0.22);
       color: #FAF6F0;
     }
 
@@ -264,21 +293,21 @@
       </div>
 
       <div class="links">
-        <a class="btn primary" href="https://wa.me/963983596282" target="_blank" rel="noopener">
-          <span>WhatsApp (طلب مباشر)</span>
-          <span class="badge">سريع</span>
+        <a class="btn catalog" href="products.html">
+          <span>لرؤية منتجاتنا</span>
+          <span class="badge">الكاتالوج</span>
         </a>
-        <a class="btn" href="https://www.instagram.com/ramo_beauty1?utm_source=qr&cnvx=MWc3MnJxbG9pYTN3dA==" target="_blank" rel="noopener">
+        <a class="btn instagram" href="https://www.instagram.com/ramo_beauty1?utm_source=qr&cnvx=MWc3MnJxbG9pYTN3dA==" target="_blank" rel="noopener">
           <span>Instagram</span>
           <span>←</span>
         </a>
-        <a class="btn" href="https://www.facebook.com/people/Ramo-Beauty/61592561315709/?sfnsn=wa" target="_blank" rel="noopener">
+        <a class="btn facebook" href="https://www.facebook.com/people/Ramo-Beauty/61592561315709/?sfnsn=wa" target="_blank" rel="noopener">
           <span>Facebook</span>
           <span>←</span>
         </a>
-        <a class="btn" href="products.html">
-          <span>لرؤية منتجاتنا</span>
-          <span>←</span>
+        <a class="btn whatsapp" href="https://wa.me/963983596282" target="_blank" rel="noopener">
+          <span>WhatsApp (طلب مباشر)</span>
+          <span class="badge">سريع</span>
         </a>
       </div>
 
