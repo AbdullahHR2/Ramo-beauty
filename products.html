@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RAMO BEAUTY — منتجاتنا</title>
+  <style>
+    :root {
+      --bg: #F5F0E6;
+      --surface: rgba(250, 246, 240, 0.94);
+      --accent: #1E5631;
+      --ink: #1A1A1A;
+      --muted: #5A5F5A;
+      --border: rgba(30, 86, 49, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      position: relative;
+      padding: 28px 16px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* خلفية كاملة متصلة بدون تقسيم أو تكرار (نفس index.html) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: url("%D8%AE%D9%84%D9%81%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9.webp");
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.95;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 28px 20px;
+      box-shadow: 0 18px 45px rgba(26, 26, 26, 0.14);
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 21px;
+      color: var(--accent);
+    }
+
+    .back-btn {
+      text-decoration: none;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: transform 0.18s ease, border-color 0.18s ease, filter 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .back-btn:hover,
+    .back-btn:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      filter: brightness(0.97);
+      outline: none;
+    }
+
+    .back-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .product-link {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .product {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .product-link:hover .product {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .product-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 320px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #FAF6F0;
+      display: block;
+      margin: 0 auto 12px;
+    }
+
+    .price {
+      font-size: 15px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .order-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #FAF6F0;
+      padding: 10px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .product-link:hover .order-btn,
+    .order-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(0.95);
+    }
+
+    .product-link:active .order-btn {
+      transform: translateY(0) scale(0.98);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <div class="top-bar">
+        <h1>منتجاتنا</h1>
+        <a class="back-btn" href="index.html">→ العودة للروابط</a>
+      </div>
+
+      <div id="productsGrid" class="grid"></div>
+
+      <footer>RAMO BEAUTY © 2026</footer>
+    </section>
+  </main>
+
+  <script>
+    const WHATSAPP_NUMBER = "963983596282";
+
+    // منتج واحد مبدئياً بدون اسم مع صورة "منتج 1.jpg"
+    const PRODUCTS = [
+      {
+        img: "منتج 1.jpg",
+        price: "السعر عند التواصل",
+        whatsappText: "مرحباً RAMO BEAUTY، أرغب بطلب المنتج (قريباً)"
+      }
+    ];
+
+    const grid = document.getElementById("productsGrid");
+    grid.innerHTML = PRODUCTS.map((p) => {
+      const msg = encodeURIComponent(p.whatsappText);
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+      const imgSrc = encodeURIComponent(p.img);
+      return `
+        <a class="product-link" href="${waUrl}" target="_blank" rel="noopener">
+          <article class="product">
+            <img class="product-img" src="${imgSrc}" alt="قريباً" loading="lazy" />
+            <div class="price">${p.price}</div>
+            <span class="order-btn">طلب الآن</span>
+          </article>
+        </a>
+      `;
+    }).join("");
+  </script>
+</body>
+</html>
